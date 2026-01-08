@@ -1,0 +1,774 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Zpie Restaurant | Authentic Taste of Punjab</title>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Lato:wght@300;400;700&family=Playfair+Display:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+    
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        /* * =========================================
+         * 1. VARIABLES & RESET
+         * =========================================
+         */
+        :root {
+            --c-black: #050505;
+            --c-dark-slate: #0f1115;
+            --c-gold: #D4AF37;
+            --c-gold-dim: rgba(212, 175, 55, 0.2);
+            --c-gold-hover: #f3c953;
+            --c-red: #C70039;
+            --c-red-dark: #900028;
+            --c-white: #ffffff;
+            --c-text-gray: #b0b0b0;
+            
+            --font-head: 'Playfair Display', serif;
+            --font-body: 'Lato', sans-serif;
+
+            --ease-luxury: cubic-bezier(0.25, 1, 0.5, 1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background-color: var(--c-black);
+            color: var(--c-white);
+            font-family: var(--font-body);
+            overflow-x: hidden;
+            line-height: 1.6;
+        }
+
+        /* Scrollbar Styling */
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: var(--c-black); }
+        ::-webkit-scrollbar-thumb { background: var(--c-gold); border-radius: 4px; }
+
+        /* Typography Utilities */
+        h1, h2, h3, h4 { font-family: var(--font-head); font-weight: 700; color: var(--c-gold); }
+        .text-gold { color: var(--c-gold); }
+        .text-white { color: var(--c-white); }
+        .text-center { text-align: center; }
+        .uppercase { text-transform: uppercase; letter-spacing: 2px; }
+
+        /* Button Utilities */
+        .btn {
+            display: inline-block;
+            padding: 12px 30px;
+            background: transparent;
+            border: 1px solid var(--c-gold);
+            color: var(--c-gold);
+            font-family: var(--font-body);
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            font-size: 0.9rem;
+            cursor: pointer;
+            transition: all 0.4s var(--ease-luxury);
+            text-decoration: none;
+        }
+        .btn:hover {
+            background: var(--c-gold);
+            color: var(--c-black);
+            box-shadow: 0 0 20px var(--c-gold-dim);
+        }
+        .btn-filled {
+            background: var(--c-gold);
+            color: var(--c-black);
+            border: 1px solid var(--c-gold);
+        }
+        .btn-filled:hover {
+            background: var(--c-gold-hover);
+            transform: translateY(-2px);
+        }
+        .btn-red {
+            border-color: var(--c-red);
+            background: var(--c-red);
+            color: white;
+            font-weight: 700;
+        }
+        .btn-red:hover {
+            background: var(--c-red-dark);
+            border-color: var(--c-red-dark);
+        }
+
+        /* * =========================================
+         * 2. LOADER
+         * =========================================
+         */
+        #loader {
+            position: fixed;
+            inset: 0;
+            background: var(--c-black);
+            z-index: 9999;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            flex-direction: column;
+            transition: opacity 0.8s ease, visibility 0.8s;
+        }
+        .loader-content { text-align: center; }
+        .loader-logo {
+            font-family: var(--font-head);
+            font-size: 3rem;
+            color: var(--c-gold);
+            margin-bottom: 1rem;
+            animation: pulse-gold 2s infinite;
+        }
+        .cutlery-icon {
+            font-size: 2rem;
+            color: var(--c-white);
+            animation: spin-slow 4s linear infinite;
+        }
+        
+        @keyframes pulse-gold {
+            0%, 100% { opacity: 1; text-shadow: 0 0 10px var(--c-gold-dim); }
+            50% { opacity: 0.5; text-shadow: 0 0 0 transparent; }
+        }
+        @keyframes spin-slow { 100% { transform: rotate(360deg); } }
+
+        /* * =========================================
+         * 3. HERO SECTION
+         * =========================================
+         */
+        .hero {
+            position: relative;
+            height: 100vh;
+            width: 100%;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .hero-video {
+            position: absolute;
+            top: 50%; left: 50%;
+            width: 100%; height: 100%;
+            object-fit: cover;
+            transform: translate(-50%, -50%);
+            opacity: 0.4;
+            filter: grayscale(30%) contrast(1.2);
+            z-index: 0;
+        }
+        .hero-overlay {
+            position: absolute;
+            inset: 0;
+            background: radial-gradient(circle, rgba(0,0,0,0.2) 0%, rgba(10,10,10,1) 90%);
+            z-index: 1;
+        }
+        .hero-content {
+            position: relative;
+            z-index: 10;
+            text-align: center;
+            padding: 2rem;
+            border: 1px solid var(--c-gold-dim);
+            backdrop-filter: blur(5px);
+            background: rgba(0,0,0,0.4);
+            max-width: 800px;
+        }
+        .hero h1 {
+            font-size: clamp(2.5rem, 5vw, 4.5rem);
+            margin-bottom: 0.5rem;
+            line-height: 1.1;
+        }
+        .hero p {
+            font-family: var(--font-body);
+            font-size: 1.2rem;
+            color: var(--c-white);
+            margin-bottom: 2rem;
+            letter-spacing: 1px;
+            font-weight: 300;
+        }
+
+        /* * =========================================
+         * 4. MENU SECTION (With Falling Food)
+         * =========================================
+         */
+        .menu-section {
+            position: relative;
+            padding: 6rem 2rem 10rem 2rem; /* Extra padding bottom for cart bar */
+            background: linear-gradient(to bottom, var(--c-black), var(--c-dark-slate));
+            overflow: hidden;
+        }
+        /* Falling Animation Container */
+        .falling-container {
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 100%;
+            pointer-events: none;
+            z-index: 0;
+            overflow: hidden;
+        }
+        .falling-item {
+            position: absolute;
+            font-size: 2rem;
+            opacity: 0.15;
+            user-select: none;
+            animation: fall linear infinite;
+        }
+        @keyframes fall {
+            0% { transform: translateY(-10vh) rotate(0deg); }
+            100% { transform: translateY(110vh) rotate(360deg); }
+        }
+
+        .container {
+            position: relative;
+            max-width: 1200px;
+            margin: 0 auto;
+            z-index: 5;
+        }
+        .section-title {
+            text-align: center;
+            margin-bottom: 4rem;
+        }
+        .section-title span {
+            display: block;
+            font-family: var(--font-body);
+            color: var(--c-red);
+            font-size: 0.9rem;
+            letter-spacing: 4px;
+            text-transform: uppercase;
+            margin-bottom: 1rem;
+        }
+        .section-title h2 { font-size: 3rem; }
+
+        /* Menu Grid */
+        .menu-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        /* Glassmorphism Card */
+        .menu-card {
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            padding: 0;
+            border-radius: 8px;
+            overflow: hidden;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        .menu-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+            border-color: var(--c-gold-dim);
+        }
+        .card-img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+            border-bottom: 1px solid rgba(255,255,255,0.05);
+        }
+        .card-body { padding: 1.5rem; }
+        .dish-header { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 0.5rem; }
+        .dish-title { font-size: 1.25rem; color: var(--c-gold); margin: 0; }
+        .dish-price { font-family: var(--font-body); font-weight: 700; color: var(--c-white); font-size: 1.1rem; }
+        .dish-desc { font-size: 0.9rem; color: var(--c-text-gray); margin-bottom: 1.5rem; }
+        .veg-icon { color: #2ecc71; font-size: 0.8rem; border: 1px solid #2ecc71; padding: 2px; }
+        .non-veg-icon { color: var(--c-red); font-size: 0.8rem; border: 1px solid var(--c-red); padding: 2px; }
+
+        /* Add to Cart Controls */
+        .add-controls {
+            display: flex;
+            align-items: center;
+            justify-content: flex-end;
+            gap: 10px;
+        }
+        .btn-add {
+            background: transparent;
+            border: 1px solid var(--c-red);
+            color: var(--c-red);
+            padding: 5px 15px;
+            border-radius: 4px;
+            font-size: 0.8rem;
+            cursor: pointer;
+            text-transform: uppercase;
+            font-weight: 700;
+            transition: 0.3s;
+        }
+        .btn-add:hover { background: var(--c-red); color: white; }
+        
+        .qty-wrapper {
+            display: none; /* Hidden by default */
+            align-items: center;
+            background: var(--c-red);
+            border-radius: 4px;
+            overflow: hidden;
+        }
+        .qty-btn {
+            background: var(--c-red);
+            color: white;
+            border: none;
+            padding: 5px 12px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+        .qty-btn:hover { background: var(--c-red-dark); }
+        .qty-count {
+            color: white;
+            padding: 0 5px;
+            font-weight: 700;
+            font-size: 0.9rem;
+            min-width: 20px;
+            text-align: center;
+        }
+
+        /* * =========================================
+         * 5. STICKY CART BAR
+         * =========================================
+         */
+        #cart-sticky {
+            position: fixed;
+            bottom: -100px; /* Hidden initially */
+            left: 0;
+            width: 100%;
+            background: rgba(10, 10, 10, 0.95);
+            border-top: 1px solid var(--c-gold);
+            backdrop-filter: blur(10px);
+            padding: 1rem 2rem;
+            z-index: 1000;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            transition: bottom 0.4s ease;
+            box-shadow: 0 -5px 20px rgba(0,0,0,0.5);
+        }
+        #cart-sticky.active { bottom: 0; }
+        
+        .cart-info { display: flex; flex-direction: column; }
+        .cart-total { color: var(--c-gold); font-family: var(--font-head); font-size: 1.2rem; }
+        .cart-count { font-size: 0.8rem; color: var(--c-text-gray); }
+
+        .cart-actions { display: flex; gap: 1rem; align-items: center; }
+        
+        select.table-select {
+            background: #1a1a1a;
+            color: white;
+            border: 1px solid var(--c-gold-dim);
+            padding: 8px;
+            border-radius: 4px;
+            outline: none;
+        }
+
+        /* * =========================================
+         * 6. RESERVATION SECTION
+         * =========================================
+         */
+        .reservation-section {
+            padding: 6rem 2rem;
+            background: #080808;
+            border-top: 1px solid var(--c-gold-dim);
+        }
+        .form-container {
+            max-width: 600px;
+            margin: 0 auto;
+            background: rgba(255,255,255,0.02);
+            padding: 3rem;
+            border: 1px solid rgba(212, 175, 55, 0.1);
+        }
+        .form-group { margin-bottom: 1.5rem; }
+        .form-label { display: block; color: var(--c-gold); margin-bottom: 0.5rem; font-size: 0.9rem; letter-spacing: 1px; }
+        .form-input {
+            width: 100%;
+            background: transparent;
+            border: none;
+            border-bottom: 1px solid #333;
+            padding: 10px 0;
+            color: white;
+            font-family: var(--font-body);
+            transition: 0.3s;
+        }
+        .form-input:focus { outline: none; border-bottom-color: var(--c-gold); }
+        
+        /* * =========================================
+         * 7. FOOTER
+         * =========================================
+         */
+        footer {
+            background: #000;
+            padding: 3rem 2rem;
+            text-align: center;
+            border-top: 1px solid #111;
+        }
+        .social-links { margin-bottom: 1.5rem; }
+        .social-links a { color: var(--c-white); margin: 0 10px; font-size: 1.2rem; transition: 0.3s; }
+        .social-links a:hover { color: var(--c-gold); }
+        .footer-text { font-size: 0.9rem; color: #555; }
+
+        /* Responsive adjustments */
+        @media(max-width: 768px) {
+            .cart-actions { flex-direction: column; align-items: flex-end; gap: 0.5rem; }
+            .hero h1 { font-size: 2.5rem; }
+            .form-container { padding: 1.5rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <div id="loader">
+        <div class="loader-content">
+            <div class="loader-logo">Zpie</div>
+            <i class="fas fa-utensils cutlery-icon"></i>
+            <p style="color: #666; margin-top: 1rem; font-size: 0.8rem; letter-spacing: 2px;">LOADING LUXURY</p>
+        </div>
+    </div>
+
+    <header class="hero">
+        <video class="hero-video" autoplay loop muted playsinline poster="https://images.unsplash.com/photo-1514362545857-3bc16c4c7d1b?q=80&w=1920&auto=format&fit=crop">
+            <source src="https://videos.pexels.com/video-files/3196238/3196238-uhd_2560_1440_25fps.mp4" type="video/mp4">
+            </video>
+        
+        <div class="hero-overlay"></div>
+        
+        <div class="hero-content">
+            <div class="uppercase text-gold" style="margin-bottom: 1rem; font-size: 0.9rem;">Welcome to</div>
+            <h1>ZPIE RESTAURANT</h1>
+            <p>Authentic Taste of Punjab meets Modern Luxury</p>
+            <a href="#reservation" class="btn btn-filled">Book a Table</a>
+            <a href="#menu-section" class="btn" style="margin-left: 10px;">View Menu</a>
+        </div>
+    </header>
+
+    <section id="menu-section" class="menu-section">
+        
+        <div id="falling-container" class="falling-container"></div>
+
+        <div class="container">
+            <div class="section-title">
+                <span>Our Specialties</span>
+                <h2>The Royal Menu</h2>
+            </div>
+
+            <div class="menu-grid" id="menu-grid">
+                </div>
+        </div>
+    </section>
+
+    <section id="reservation" class="reservation-section">
+        <div class="container">
+            <div class="section-title">
+                <span>Reservations</span>
+                <h2>Book Your Table</h2>
+            </div>
+            
+            <div class="form-container">
+                <form id="booking-form">
+                    <div class="form-group">
+                        <label class="form-label">FULL NAME</label>
+                        <input type="text" class="form-input" id="book-name" required>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">PHONE NUMBER</label>
+                        <input type="tel" class="form-input" id="book-phone" required>
+                    </div>
+                    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 2rem;">
+                        <div class="form-group">
+                            <label class="form-label">DATE</label>
+                            <input type="date" class="form-input" id="book-date" required>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">TIME</label>
+                            <input type="time" class="form-input" id="book-time" required>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">NUMBER OF GUESTS</label>
+                        <input type="number" min="1" max="20" class="form-input" id="book-guests" required>
+                    </div>
+                    <div class="text-center" style="margin-top: 2rem;">
+                        <button type="submit" class="btn btn-filled" style="width: 100%;">REQUEST RESERVATION</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="social-links">
+            <a href="#"><i class="fab fa-instagram"></i></a>
+            <a href="#"><i class="fab fa-facebook"></i></a>
+            <a href="#"><i class="fab fa-whatsapp"></i></a>
+        </div>
+        <p class="footer-text">© 2024 Zpie Restaurant. All Rights Reserved.<br>Punjab's Finest in Your City.</p>
+    </footer>
+
+    <div id="cart-sticky">
+        <div class="cart-info">
+            <span class="cart-total" id="sticky-total">₹0</span>
+            <span class="cart-count" id="sticky-count">0 items selected</span>
+        </div>
+        <div class="cart-actions">
+            <select class="table-select" id="table-number">
+                <option value="" disabled selected>Select Table</option>
+                <option value="1">Table 1</option>
+                <option value="2">Table 2</option>
+                <option value="3">Table 3</option>
+                <option value="4">Table 4</option>
+                <option value="5">Table 5</option>
+                <option value="6">Table 6</option>
+                <option value="7">Table 7</option>
+                <option value="8">Table 8</option>
+                <option value="9">Table 9</option>
+                <option value="10">Table 10</option>
+            </select>
+            <button class="btn btn-red" onclick="checkoutWhatsApp()">
+                <i class="fab fa-whatsapp"></i> Order Now
+            </button>
+        </div>
+    </div>
+
+    <script>
+        // --- 1. CONFIGURATION & DATA ---
+        const WHATSAPP_PHONE = "919641609686";
+        
+        const menuData = [
+            {
+                id: 1,
+                name: "Chicken Tikka",
+                price: 360,
+                desc: "Succulent boneless chicken marinated in yogurt and traditional spices, roasted in tandoor.",
+                type: "non-veg",
+                img: "https://images.unsplash.com/photo-1599487488170-d11ec9c172f0?q=80&w=800&auto=format&fit=crop"
+            },
+            {
+                id: 2,
+                name: "Butter Chicken",
+                price: 350,
+                desc: "The classic. Grilled chicken simmered in a spicy, aromatic, buttery and creamy tomato gravy.",
+                type: "non-veg",
+                img: "https://images.unsplash.com/photo-1603894584373-5ac82b2ae398?q=80&w=800&auto=format&fit=crop"
+            },
+            {
+                id: 3,
+                name: "Dal Makhani",
+                price: 280,
+                desc: "Whole black lentils cooked with butter and cream, simmered on low heat for that unique flavor.",
+                type: "veg",
+                img: "https://images.unsplash.com/photo-1546833999-b9f581a1996d?q=80&w=800&auto=format&fit=crop"
+            },
+            {
+                id: 4,
+                name: "Butter Naan",
+                price: 60,
+                desc: "Soft and fluffy flatbread baked in a clay oven, brushed with generous butter.",
+                type: "veg",
+                img: "https://plus.unsplash.com/premium_photo-1664648184100-a1f939768600?q=80&w=800&auto=format&fit=crop"
+            },
+            {
+                id: 5,
+                name: "Paneer Tikka",
+                price: 320,
+                desc: "Cottage cheese cubes marinated in spices and grilled to perfection.",
+                type: "veg",
+                img: "https://images.unsplash.com/photo-1567188040759-fb8a883dc6d8?q=80&w=800&auto=format&fit=crop"
+            },
+            {
+                id: 6,
+                name: "Mutton Rogan Josh",
+                price: 450,
+                desc: "Aromatic lamb dish of Persian origin, which is one of the signature recipes of Kashmiri cuisine.",
+                type: "non-veg",
+                img: "https://images.unsplash.com/photo-1585937421612-70a008356f36?q=80&w=800&auto=format&fit=crop"
+            }
+        ];
+
+        // State
+        let cart = {}; // { id: quantity }
+
+        // --- 2. INITIALIZATION ---
+        window.addEventListener('load', () => {
+            // Hide Loader
+            const loader = document.getElementById('loader');
+            setTimeout(() => {
+                loader.style.opacity = '0';
+                loader.style.visibility = 'hidden';
+            }, 1500);
+
+            renderMenu();
+            initFallingFood();
+        });
+
+        // --- 3. MENU RENDERING ---
+        function renderMenu() {
+            const grid = document.getElementById('menu-grid');
+            grid.innerHTML = menuData.map(item => {
+                const iconClass = item.type === 'veg' ? 'far fa-dot-circle veg-icon' : 'far fa-dot-circle non-veg-icon';
+                const typeText = item.type === 'veg' ? 'Veg' : 'Non-Veg';
+                
+                return `
+                <div class="menu-card">
+                    <img src="${item.img}" alt="${item.name}" class="card-img">
+                    <div class="card-body">
+                        <div class="dish-header">
+                            <div>
+                                <h3 class="dish-title">${item.name}</h3>
+                                <small style="font-size:0.7rem; color:#888;"><i class="${iconClass}"></i> ${typeText}</small>
+                            </div>
+                            <span class="dish-price">₹${item.price}</span>
+                        </div>
+                        <p class="dish-desc">${item.desc}</p>
+                        
+                        <div class="add-controls" id="controls-${item.id}">
+                            <button class="btn-add" onclick="addToCart(${item.id})">ADD +</button>
+                        </div>
+                    </div>
+                </div>
+                `;
+            }).join('');
+        }
+
+        // --- 4. CART LOGIC ---
+        function addToCart(id) {
+            if(!cart[id]) cart[id] = 0;
+            cart[id]++;
+            updateItemControls(id);
+            updateStickyCart();
+        }
+
+        function removeFromCart(id) {
+            if(cart[id] > 0) cart[id]--;
+            if(cart[id] === 0) delete cart[id];
+            updateItemControls(id);
+            updateStickyCart();
+        }
+
+        function updateItemControls(id) {
+            const container = document.getElementById(`controls-${id}`);
+            const qty = cart[id] || 0;
+
+            if (qty > 0) {
+                container.innerHTML = `
+                    <div class="qty-wrapper" style="display:flex;">
+                        <button class="qty-btn" onclick="removeFromCart(${id})">-</button>
+                        <span class="qty-count">${qty}</span>
+                        <button class="qty-btn" onclick="addToCart(${id})">+</button>
+                    </div>
+                `;
+            } else {
+                container.innerHTML = `<button class="btn-add" onclick="addToCart(${id})">ADD +</button>`;
+            }
+        }
+
+        function updateStickyCart() {
+            const stickyBar = document.getElementById('cart-sticky');
+            const totalEl = document.getElementById('sticky-total');
+            const countEl = document.getElementById('sticky-count');
+
+            let total = 0;
+            let count = 0;
+
+            for (const [id, qty] of Object.entries(cart)) {
+                const item = menuData.find(i => i.id == id);
+                if (item) {
+                    total += item.price * qty;
+                    count += qty;
+                }
+            }
+
+            totalEl.innerText = `₹${total}`;
+            countEl.innerText = `${count} items selected`;
+
+            if (count > 0) {
+                stickyBar.classList.add('active');
+            } else {
+                stickyBar.classList.remove('active');
+            }
+        }
+
+        // --- 5. CHECKOUT (WHATSAPP) ---
+        function checkoutWhatsApp() {
+            const tableNum = document.getElementById('table-number').value;
+            
+            // Validation
+            if (Object.keys(cart).length === 0) {
+                alert("Your cart is empty!");
+                return;
+            }
+            if (!tableNum) {
+                alert("Please select your Table Number.");
+                document.getElementById('table-number').focus();
+                return;
+            }
+
+            // Construct Message
+            let message = `*NEW ORDER - ZPIE RESTAURANT*\n`;
+            message += `----------------------------\n`;
+            message += `🍽 *Table Number:* ${tableNum}\n\n`;
+            message += `*Items Ordered:*\n`;
+
+            let total = 0;
+            for (const [id, qty] of Object.entries(cart)) {
+                const item = menuData.find(i => i.id == id);
+                const itemTotal = item.price * qty;
+                total += itemTotal;
+                message += `▪ ${item.name} x ${qty} = ₹${itemTotal}\n`;
+            }
+            
+            message += `\n----------------------------\n`;
+            message += `💰 *TOTAL AMOUNT: ₹${total}*\n`;
+            message += `----------------------------`;
+
+            // Redirect
+            const url = `https://wa.me/${WHATSAPP_PHONE}?text=${encodeURIComponent(message)}`;
+            window.open(url, '_blank');
+        }
+
+        // --- 6. RESERVATION FORM ---
+        document.getElementById('booking-form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const name = document.getElementById('book-name').value;
+            const phone = document.getElementById('book-phone').value;
+            const date = document.getElementById('book-date').value;
+            const time = document.getElementById('book-time').value;
+            const guests = document.getElementById('book-guests').value;
+
+            let message = `*TABLE RESERVATION REQUEST*\n`;
+            message += `----------------------------\n`;
+            message += `👤 Name: ${name}\n`;
+            message += `📞 Phone: ${phone}\n`;
+            message += `📅 Date: ${date}\n`;
+            message += `⏰ Time: ${time}\n`;
+            message += `👥 Guests: ${guests}\n`;
+            message += `----------------------------\n`;
+            message += `Please confirm availability.`;
+
+            const url = `https://wa.me/${WHATSAPP_PHONE}?text=${encodeURIComponent(message)}`;
+            window.open(url, '_blank');
+        });
+
+        // --- 7. FALLING FOOD ANIMATION ---
+        function initFallingFood() {
+            const container = document.getElementById('falling-container');
+            const items = ['🌶️', '🌿', '🥘', '🍗', '🧅', '🧄', '🍋'];
+            const itemCount = 15; // Number of falling elements
+
+            for (let i = 0; i < itemCount; i++) {
+                const el = document.createElement('div');
+                el.classList.add('falling-item');
+                el.innerText = items[Math.floor(Math.random() * items.length)];
+                
+                // Random positioning and delay
+                el.style.left = Math.random() * 100 + '%';
+                el.style.animationDuration = (Math.random() * 5 + 5) + 's'; // 5-10s duration
+                el.style.animationDelay = (Math.random() * 5) + 's';
+                el.style.fontSize = (Math.random() * 1.5 + 1) + 'rem';
+                
+                container.appendChild(el);
+            }
+        }
+    </script>
+</body>
+</html>
